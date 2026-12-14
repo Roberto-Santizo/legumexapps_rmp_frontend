@@ -63,7 +63,7 @@ export function BoletaResumen({ boleta }: { boleta: RmReception }) {
                 <article className="receipt-document" style={style}>
                     <header className="receipt-heading">
                         <div className="receipt-company">
-                            <LegumexLogoStacked showTagline={false} className="legumex-logo-receipt" />
+                            <LegumexLogoStacked className="legumex-logo-receipt" />
                             <div>{receiptCompany.name}<br />{receiptCompany.location}<br />{receiptCompany.phone}</div>
                         </div>
                         <div className="receipt-title"><h2>RECIBO DE MATERIA PRIMA</h2><p>{receipt.number}</p></div>

@@ -22,7 +22,7 @@
 }
 .receipt-heading { display: grid; grid-template-columns: 34% 41% 25%; align-items: start; min-height: 85px; }
 .receipt-company { display: flex; align-items: center; gap: 12px; font-size: clamp(11px, 1.15cqw, 14px); }
-.receipt-company .legumex-stacked-logo { --legumex-logo-width: clamp(96px, 11cqw, 140px); }
+.receipt-company .legumex-stacked-logo { --legumex-logo-width: clamp(120px, 13cqw, 160px); }
 .receipt-company img { width: 96px; height: 58px; object-fit: contain; }
 .receipt-title { text-align: center; padding-top: 2px; }
 .receipt-title h2 { font-size: clamp(20px, 2cqw, 28px); font-weight: 700; margin: 0; }
