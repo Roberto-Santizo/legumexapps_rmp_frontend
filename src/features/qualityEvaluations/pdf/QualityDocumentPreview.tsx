@@ -36,7 +36,7 @@ export function QualityDocumentPreview({ model }: { model: QualityDocumentModel 
             <p>Fuera de tolerancia desde {model.pestEvaluation.rule.wormRejectionCount} gusanos o {model.pestEvaluation.rule.aphidRejectionCount} cabezas con áfidos.</p>
             {model.pestEvaluation.result === "correction_required" && <p>Presencia dentro del límite de corrección.</p>}
         </section>}
-        {!!model.qualityReasons?.length && <section className="quality-document-observations"><h4>MOTIVOS DE CONSIGNACIÓN:</h4>{model.qualityReasons.map(reason => <p key={reason}>{reason}</p>)}</section>}
+        {!!model.qualityReasons?.length && <section className="quality-document-observations"><h4>MOTIVOS DE RECHAZO / CONSIGNACIÓN:</h4>{model.qualityReasons.map(reason => <p key={reason}>{reason}</p>)}</section>}
         <section className="quality-document-observations"><h4>OBSERVACIONES:</h4><p>{model.observations || "\u00a0"}</p></section>
         <div className="quality-document-signature">
             {model.signature && <img src={model.signature} alt="Firma del evaluador de calidad" />}

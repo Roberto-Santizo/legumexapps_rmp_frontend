@@ -60,7 +60,7 @@ export function QualityPdfDocument({ model }: { model: QualityDocumentModel }) {
                     {model.pestEvaluation.result === "correction_required" && <Text>Presencia dentro del límite de corrección.</Text>}
                 </View>
             </View>}
-            {!!model.qualityReasons?.length && <View wrap={false}><Text style={styles.observationsTitle}>MOTIVOS DE CONSIGNACIÓN:</Text><View style={styles.observations}>{model.qualityReasons.map(reason => <Text key={reason}>{reason}</Text>)}</View></View>}
+            {!!model.qualityReasons?.length && <View wrap={false}><Text style={styles.observationsTitle}>MOTIVOS DE RECHAZO / CONSIGNACIÓN:</Text><View style={styles.observations}>{model.qualityReasons.map(reason => <Text key={reason}>{reason}</Text>)}</View></View>}
             <Text style={styles.observationsTitle}>OBSERVACIONES:</Text>
             <View style={styles.observations}><Text>{model.observations || " "}</Text></View>
             <View style={styles.signature} wrap={false}>

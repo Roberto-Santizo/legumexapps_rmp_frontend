@@ -22,6 +22,7 @@ export const ESTADOS_BOLETA = [
     "pendiente_evaluacion_calidad",
     "pendiente_asignacion_grn",
     "cerrado",
+    "rechazado",
 ] as const
 
 export const ESTADO_BOLETA_LABEL: Record<(typeof ESTADOS_BOLETA)[number], string> = {
@@ -29,6 +30,7 @@ export const ESTADO_BOLETA_LABEL: Record<(typeof ESTADOS_BOLETA)[number], string
     pendiente_evaluacion_calidad: "Pendiente de evaluación de calidad",
     pendiente_asignacion_grn: "Pendiente de asignación de GRN",
     cerrado: "Cerrado",
+    rechazado: "Rechazado",
 }
 
 const fieldDataReceptionSchema = esquemaCatalogoBase.extend({

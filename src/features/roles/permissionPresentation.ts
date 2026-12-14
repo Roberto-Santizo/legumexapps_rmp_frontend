@@ -26,9 +26,10 @@ const actions: Record<string, string> = {
     overrideEdit: "Editar sin límite de etapa o cantidad",
     viewHistory: "Consultar historial de correcciones",
     downloadDocuments: "Descargar boletas por fechas y productor",
+    approveConsignment: "Pasar de rechazo a consignación",
 }
 
-const actionOrder = ["view", "manageCarrier", "create", "createInPlant", "receive", "edit", "editField", "editReception", "assignGrn", "viewHistory", "downloadDocuments", "overrideEdit", "delete"]
+const actionOrder = ["view", "manageCarrier", "create", "createInPlant", "receive", "edit", "editField", "editReception", "assignGrn", "approveConsignment", "viewHistory", "downloadDocuments", "overrideEdit", "delete"]
 
 const workflowLabels: Record<string, { label: string; description: string }> = {
     "rawMaterialReceptions:createInPlant": { label: "Crear boleta con producto puesto en planta", description: "Habilita la opción Producto puesto en planta al crear una boleta. Registra también la recepción con los mismos pesos, canastas y firma del inspector. Requiere permiso para crear boletas y una planta asignada. Debe asignarse expresamente a cada rol." },
@@ -42,6 +43,7 @@ const workflowLabels: Record<string, { label: string; description: string }> = {
     "rawMaterialReceptions:overrideEdit": { label: "Edición excepcional de boletas", description: "Corregir los tres apartados sin límite de cantidad ni etapa, incluso después del cierre. No permite cambiar el GRN ni administrar usuarios o roles." },
     "rawMaterialReceptions:viewHistory": { label: "Consultar historial de correcciones", description: "Consultar quién corrigió cada apartado, el motivo y los valores anteriores y nuevos." },
     "qualityEvaluations:edit": { label: "Corregir evaluación de calidad", description: "Hasta dos correcciones por boleta, antes de asignar el GRN, usando las tolerancias originales." },
+    "qualityEvaluations:approveConsignment": { label: "Pasar boleta rechazada a consignación", description: "Aprobación de gerencia: pasa una boleta rechazada por no alcanzar el porcentaje aceptado a consignación. Queda registrado en la boleta y en el historial. Debe asignarse expresamente al rol de gerencia." },
 }
 
 function canonicalPermissionKey(name: string) {

@@ -24,3 +24,11 @@ export async function saveQualityEvaluation(id: number, values: QualityFormInput
         return z.object({ message: z.string(), data: z.object({ id: z.number(), percentage: z.number(), validPounds: z.number() }) }).parse(data)
     } catch (error) { manejarErrorApi(error) }
 }
+
+// Management approval: a receipt rejected for low quality moves to consignment.
+export async function approveConsignmentApi({ id, expectedVersion }: { id: number; expectedVersion: number }) {
+    try {
+        const { data } = await api.post(`/quality-evaluations/${id}/approve-consignment`, { expectedVersion })
+        return z.object({ message: z.string() }).parse(data)
+    } catch (error) { manejarErrorApi(error) }
+}

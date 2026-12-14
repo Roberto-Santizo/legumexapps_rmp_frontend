@@ -4,6 +4,7 @@ import { LegumexLogoStacked } from "@/shared/component/LegumexLogoStacked"
 import type { RmReception } from "../schema/rmReception.schema"
 import type { ColumnaDatos } from "./boletaDatos.util"
 import { buildReceiptModel, formatReceiptNumber as number, receiptCompany, receiptTheme } from "./boletaDocumento.model"
+import { receiptStampColor } from "./receiptStamp"
 import "../styles/boletaDocumento.css"
 
 function LineField({ label, value }: { label: string; value: string }) {
@@ -76,7 +77,12 @@ export function BoletaResumen({ boleta }: { boleta: RmReception }) {
                     <section className="receipt-general" aria-label="Datos generales">
                         <LineField label="TRANSP:" value={receipt.carrier} /><LineField label="PILOTO:" value={receipt.pilot} /><LineField label="FINCA:" value={receipt.finca} />
                         <LineField label="PRODUCTOR:" value={receipt.producer} /><LineField label="PLACA:" value={receipt.plate} /><LineField label="PRODUCTO:" value={receipt.product} />
-                        <LineField label="INSPECT:" value={receipt.inspector} /><div /><div />
+                        <LineField label="INSPECT:" value={receipt.inspector} />
+                        {receipt.stamp ? <div className="receipt-stamp-slot">
+                            <div className="receipt-stamp" style={{ "--receipt-stamp-color": receiptStampColor } as CSSProperties} role="img" aria-label={receipt.stamp.join(" ")}>
+                                <div className="receipt-stamp-inner">{receipt.stamp.map(line => <span key={line}>{line}</span>)}</div>
+                            </div>
+                        </div> : <div />}<div />
                         <div className="receipt-variety"><LineField label="VARIEDAD PRODUCTO:" value={receipt.variety} /></div>
                     </section>
                     <div className="receipt-data-grid">

@@ -24,8 +24,9 @@ export const legumexDividerLeaf = "M282 35 C287 15 299 8 318 3 C318 24 307 36 28
 export const legumexTagline = "Growing Quality. Delivering Trust."
 export const legumexPdfColors = { peak: "#00552e", field: "#2f8427", leaf: "#70b510", line: "#459b18", ink: "#00552e" }
 
-export const legumexArtworkViewBox = "0 0 600 426"
-export const legumexCompactViewBox = "0 0 600 329"
+// A small margin keeps the mountain peak and the bottom of LEGUMEX from being clipped.
+export const legumexArtworkViewBox = "-6 -8 612 442"
+export const legumexCompactViewBox = "-6 -8 612 346"
 export const legumexArtworkPaths = [
     ...legumexLogoPaths.map(path => ({ ...path, transform: "matrix(0.99609375 0 0 0.99609375 -2.8125 -57.7734375)", tagline: false })),
     { d: legumexEyebrowPath, tone: "ink", transform: undefined, tagline: false },

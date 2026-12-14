@@ -3,6 +3,7 @@ import { LegumexLogoPdf } from "@/shared/component/LegumexLogoPdf"
 import { Document, Page, View, Text, Image, Svg, Path, Circle, StyleSheet } from "@react-pdf/renderer"
 import type { RmReception } from "../schema/rmReception.schema"
 import type { ColumnaDatos } from "./boletaDatos.util"
+import { receiptStampColor } from "./receiptStamp"
 import { buildReceiptModel, formatReceiptNumber as number, receiptCompany, receiptTheme } from "./boletaDocumento.model"
 
 const styles = StyleSheet.create({
@@ -49,6 +50,11 @@ const styles = StyleSheet.create({
     signatureImageArea: { height: 19, width: "100%", alignItems: "center", justifyContent: "flex-end" },
     signatureImage: { width: "95%", height: 18, objectFit: "contain" },
     signatureLabel: { width: "100%", borderTopWidth: 0.6, borderTopColor: receiptTheme.border, textAlign: "center", paddingTop: 3, fontSize: 6.5 },
+    // Tilted certification stamp over the empty space beside the inspector; absolute so the data does not move.
+    stampSlot: { width: "39%", position: "relative" },
+    stamp: { position: "absolute", left: 14, top: -6, transform: "rotate(-9deg)", borderWidth: 1.2, borderColor: receiptStampColor, borderRadius: 2, padding: 1.2 },
+    stampInner: { borderWidth: 0.6, borderColor: receiptStampColor, borderRadius: 1, paddingVertical: 1.5, paddingHorizontal: 6, alignItems: "center" },
+    stampText: { color: receiptStampColor, fontFamily: "Helvetica-Bold", fontSize: 7, lineHeight: 1.2 },
     signatureName: { width: "100%", marginTop: 2, fontSize: 6.5, fontFamily: "Helvetica-Bold", textAlign: "center" },
 })
 
@@ -130,7 +136,8 @@ export function BoletaPdfDocument({ boleta }: { boleta: RmReception }) {
                     <View style={styles.general}>
                         <View style={styles.generalRow}><View style={styles.generalCell}><Inline label="TRANSP:" value={receipt.carrier} /></View><View style={styles.generalCell}><Inline label="PILOTO:" value={receipt.pilot} /></View><View style={styles.generalLast}><Inline label="FINCA:" value={receipt.finca} /></View></View>
                         <View style={styles.generalRow}><View style={styles.generalCell}><Inline label="PRODUCTOR:" value={receipt.producer} /></View><View style={styles.generalCell}><Inline label="PLACA:" value={receipt.plate} /></View><View style={styles.generalLast}><Inline label="PRODUCTO:" value={receipt.product} /></View></View>
-                        <View style={styles.generalRow}><View style={styles.generalCell}><Inline label="INSPECT:" value={receipt.inspector} /></View></View>
+                        <View style={styles.generalRow}><View style={styles.generalCell}><Inline label="INSPECT:" value={receipt.inspector} /></View>
+                            {receipt.stamp && <View style={styles.stampSlot}><View style={styles.stamp}><View style={styles.stampInner}>{receipt.stamp.map(line => <Text key={line} style={styles.stampText}>{line}</Text>)}</View></View></View>}</View>
                         <Inline label="VARIEDAD PRODUCTO:" value={receipt.variety} />
                     </View>
                     <View style={styles.dataGrid}>

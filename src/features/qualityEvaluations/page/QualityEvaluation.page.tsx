@@ -107,9 +107,10 @@ export function QualityEvaluation({ editing = false }: { editing?: boolean }) {
     const blocked = saveMutation.isPending || (!context.defects.length && !pestRule) || plant.netWeight < 0
     const belowAccepted = calculations.percentage !== null && calculations.percentage < context.acceptedPercentage
     const consignmentReasons = [
-        ...(belowAccepted ? [`Consignado por porcentaje de calidad inferior al mínimo: ${formatDecimal(calculations.percentage!)} % (mínimo ${formatDecimal(context.acceptedPercentage)} %).`] : []),
+        ...(belowAccepted ? [`Rechazado por porcentaje de calidad inferior al mínimo: ${formatDecimal(calculations.percentage!)} % (mínimo ${formatDecimal(context.acceptedPercentage)} %).`] : []),
         ...(pestPreview?.reasons ?? []),
     ]
+    const approvedConsignment = context.boleta.qualityReasons?.includes("Pasado a consignación por aprobación de gerencia.") ?? false
 
     if (!productConfirmed) return <PageContainer size="wide" className="pb-10">
         <PageHeader icon={ClipboardCheck} title={editing ? "Corregir evaluación de calidad" : "Evaluación de calidad"} description={`Boleta #${receptionId.toString().padStart(6, "0")}`} />
@@ -192,8 +193,10 @@ export function QualityEvaluation({ editing = false }: { editing?: boolean }) {
                         <Input id="brix" type="number" inputMode="decimal" min={0} max={100} step="any" disabled={saveMutation.isPending} hasError={!!errors.brix} {...register("brix", { setValueAs: optionalNumber })} />
                     </FormField>
                 </div>
-                {consignmentReasons.length > 0 && <div role="status" className="mb-5 rounded-xl border border-aviso-bd bg-aviso-bg p-4 text-sm text-aviso-fg">
-                    <p className="font-semibold">Al guardar, la boleta quedará en consignación.</p>
+                {consignmentReasons.length > 0 && <div role="status" className={`mb-5 rounded-xl border p-4 text-sm ${belowAccepted && !approvedConsignment ? "border-error-bd bg-error-bg text-error-fg" : "border-aviso-bd bg-aviso-bg text-aviso-fg"}`}>
+                    <p className="font-semibold">{belowAccepted && !approvedConsignment
+                        ? "Al guardar, la boleta quedará rechazada. Gerencia podrá pasarla a consignación."
+                        : "Al guardar, la boleta quedará en consignación."}</p>
                     {consignmentReasons.map(reason => <p key={reason} className="mt-2">{reason}</p>)}
                 </div>}
                 <FormField label="Observaciones" htmlFor="observations" error={errors.observations?.message}>

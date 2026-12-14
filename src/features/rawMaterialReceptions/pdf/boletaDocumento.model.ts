@@ -1,5 +1,6 @@
 import type { RmReception } from "../schema/rmReception.schema"
 import { formatGuatemalaDate } from "@/shared/utils/guatemalaDate"
+import { receiptStampFor } from "./receiptStamp"
 import { construirDatosCampo, construirDatosPlanta, calcularDiferencias, numeroDocumento } from "./boletaDatos.util"
 
 export const receiptTheme = {
@@ -41,6 +42,7 @@ export function buildReceiptModel(boleta: RmReception) {
         carrier: field?.carrier?.name ?? "",
         pilot: field?.pilotName ?? "",
         finca: boleta.finca.name,
+        stamp: receiptStampFor(boleta.finca.id),
         producer: field?.producer.name ?? "",
         plate: field?.plate?.name ?? "",
         product: field?.product.name ?? "",

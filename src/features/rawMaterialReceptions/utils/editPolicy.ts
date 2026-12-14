@@ -13,7 +13,9 @@ export function canEditStage(receipt: RmReception, stage: keyof typeof editRules
     if (permissions.includes("rawMaterialReceptions:overrideEdit")) return true
     const rule = editRules[stage]
     const expectedStatus = stage === "reception" && !receipt.requiresQualityEvaluation ? "pendiente_asignacion_grn" : rule.status
-    return permissions.includes(rule.permission) && receipt.status === expectedStatus && receipt.grn === null && receipt[rule.counter] < 2
+    // A rejected evaluation can still be corrected, as on the server.
+    const statusAllowed = receipt.status === expectedStatus || (stage === "quality" && receipt.status === "rechazado")
+    return permissions.includes(rule.permission) && statusAllowed && receipt.grn === null && receipt[rule.counter] < 2
 }
 
 export function canMutateReceipt(receipt: RmReception, user?: { id: number; role?: string; permissions?: string[]; representedCarrierId?: number | null } | null): boolean {

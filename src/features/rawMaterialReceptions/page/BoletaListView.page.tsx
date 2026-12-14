@@ -6,7 +6,9 @@ import { useAuthentication } from "@/features/authentication/hook/useAuthenticat
 import { useEffect, useId, useMemo, useRef, useState } from "react"
 import { useSearchParams } from "react-router-dom"
 import type { ReactNode } from "react"
-import { useQuery } from "@tanstack/react-query"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { toast } from "sonner"
+import { approveConsignmentApi } from "@/features/qualityEvaluations/api/qualityEvaluation.api"
 import { Search, X, ChevronDown } from "lucide-react"
 import { listRmReceptionsApi } from "@/features/rawMaterialReceptions/api/rmReception.api"
 import { ESTADOS_BOLETA, ESTADO_BOLETA_LABEL } from "@/features/rawMaterialReceptions/schema/rmReception.schema"
@@ -33,11 +35,12 @@ import {
     TableEmpty,
 } from "@/shared/component/table.component"
 
-const ESTADO_BADGE_VARIANT: Record<RmReception["status"], "info" | "aviso" | "exito"> = {
+const ESTADO_BADGE_VARIANT: Record<RmReception["status"], "info" | "aviso" | "exito" | "error"> = {
     pendiente_recepcion: "info",
     pendiente_evaluacion_calidad: "aviso",
     pendiente_asignacion_grn: "aviso",
     cerrado: "exito",
+    rechazado: "error",
 }
 
 function numeroBoleta(id: number): string {
@@ -77,6 +80,17 @@ function initialStatus(value: string | null): "" | (typeof ESTADOS_BOLETA)[numbe
 export function BoletaListView() {
     const [grnBoleta, setGrnBoleta] = useState<RmReception | null>(null)
     const { user } = useAuthentication()
+    const queryClient = useQueryClient()
+    const approveConsignment = useMutation({
+        mutationFn: (boleta: RmReception) => approveConsignmentApi({ id: boleta.id, expectedVersion: boleta.editVersion }),
+        onSuccess: async result => {
+            if (!result) return
+            toast.success(result.message)
+            await Promise.all([queryClient.invalidateQueries({ queryKey: ["rm-receptions"] }), queryClient.invalidateQueries({ queryKey: ["dashboard-analytics"] }),
+                queryClient.invalidateQueries({ queryKey: ["reception-history"] })])
+        },
+        onError: error => toast.error(error.message),
+    })
     const [searchParams, setSearchParams] = useSearchParams()
     const [initial] = useState(() => searchParams.toString() ? new URLSearchParams(searchParams) : new URLSearchParams(readStoredFilters()))
     const [receiptNumber, setReceiptNumber] = useState(initial.get("receiptNumber") ?? "")
@@ -319,7 +333,8 @@ export function BoletaListView() {
                                             {!!boleta.qualityReasons?.length && <ul className="mt-2 max-w-64 space-y-1 text-left text-xs text-error-fg">{boleta.qualityReasons.map(reason => <li key={reason}>{reason}</li>)}</ul>}
                                         </Td>
                                         <Td align="center">
-                                            <ReceptionRowActions boleta={boleta} permissions={receiptActionPermissions(boleta, user)} roleName={user?.role} onAssignGrn={setGrnBoleta} />
+                                            <ReceptionRowActions boleta={boleta} permissions={receiptActionPermissions(boleta, user)} roleName={user?.role} onAssignGrn={setGrnBoleta}
+                                                onApproveConsignment={approveConsignment.mutate} approvingConsignment={approveConsignment.isPending} />
                                         </Td>
                                     </TableRow>
                                 )

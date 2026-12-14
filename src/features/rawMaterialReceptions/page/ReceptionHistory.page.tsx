@@ -19,7 +19,7 @@ const historySchema = z.object({ data: z.array(z.object({ id: z.number(), actorN
 const stages = { field: "Campo", reception: "Recepción", quality: "Calidad" }
 const labels: Record<string, string> = {
     plantId: "Planta de recepción",
-    pestEvaluation: "Gusanos y áfidos", qualityReasons: "Motivos de consignación", consignment: "Consignación",
+    pestEvaluation: "Gusanos y áfidos", qualityReasons: "Motivos de rechazo / consignación", consignment: "Consignación",
     rule: "Criterio", version: "Versión", minBaskets: "Canastas desde", maxBaskets: "Canastas hasta", samplePounds: "Muestra (lb)",
     wormCount: "Gusanos encontrados", aphidHeadsCount: "Cabezas con áfidos", sampleConfirmed: "Muestra confirmada", reasons: "Motivos",
     wormRejectionCount: "Límite de gusanos", aphidRejectionCount: "Límite de cabezas con áfidos",

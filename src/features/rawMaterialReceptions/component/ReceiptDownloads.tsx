@@ -93,7 +93,7 @@ function ReceiptDownloadPanel() {
                         <Td><div className="flex gap-2">
                             <Button type="button" variant="secondary" disabled={!!downloads.progress} aria-label={`Descargar amarilla LX2-${receipt.id}`}
                                 onClick={() => { void downloads.download(selection, "receipt", receipt.id) }}>Amarilla</Button>
-                            <Button type="button" variant="secondary" disabled={!!downloads.progress || (receipt.status !== "cerrado" && receipt.status !== "pendiente_asignacion_grn")}
+                            <Button type="button" variant="secondary" disabled={!!downloads.progress || !["cerrado", "pendiente_asignacion_grn", "rechazado"].includes(receipt.status)}
                                 aria-label={`Descargar evaluación de calidad de LX2-${receipt.id}`}
                                 onClick={() => { void downloads.download(selection, "quality", receipt.id) }}>Calidad</Button>
                         </div></Td>
